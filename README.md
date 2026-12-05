@@ -52,7 +52,7 @@ python -m venv .venv
 pip install pandas numpy pyarrow requests matplotlib scikit-learn xgboost ipykernel tabulate
 ```
 
-Use Python 3.11 or 3.12. Some packages have no 3.14 build yet.
+Use Python 3.12 or newer (every package used has a 3.14 build). numpy, xgboost and shap now require 3.12+.
 
 Copy `.env.example` to `.env` and paste a free Etherscan key
 (etherscan.io → API Keys). `.env` is gitignored; never commit a key.
