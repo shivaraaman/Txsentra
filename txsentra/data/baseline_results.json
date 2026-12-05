@@ -1,0 +1,189 @@
+{
+ "split": {
+  "train_months": "2017-06 to 2020-07",
+  "val_months": "2020-08 to 2022-03",
+  "test_months": "2022-04 to 2023-08",
+  "sizes": {
+   "train": {
+    "n": 7511,
+    "phishing": 1503
+   },
+   "val": {
+    "n": 2689,
+    "phishing": 536
+   },
+   "test": {
+    "n": 3640,
+    "phishing": 728
+   }
+  },
+  "purged_for_lookahead": 570
+ },
+ "shortcut": {
+  "ROC-AUC (birth time only)": 0.5306686012496782,
+  "PR-AUC (birth time only)": 0.23096024067068643,
+  "PR-AUC of random guessing": 0.20009252833680313
+ },
+ "baselines": {
+  "Logistic Regression": {
+   "PR-AUC": 0.31116566240307203,
+   "PR-AUC 95% CI": "0.281\u20130.345",
+   "ROC-AUC": 0.42035844478323875,
+   "F1": 0.3249097472924188,
+   "Precision": 0.47368421052631576,
+   "Recall": 0.24725274725274726,
+   "Recall @1% FPR": 0.1346153846153846,
+   "Precision @1% FPR": 0.6712328767123288
+  },
+  "Random Forest": {
+   "PR-AUC": 0.6980764234264821,
+   "PR-AUC 95% CI": "0.670\u20130.730",
+   "ROC-AUC": 0.8808506483214589,
+   "F1": 0.5714285714285714,
+   "Precision": 0.7226890756302521,
+   "Recall": 0.4725274725274725,
+   "Recall @1% FPR": 0.31868131868131866,
+   "Precision @1% FPR": 0.8197879858657244
+  },
+  "Gradient Boosting (HGB)": {
+   "PR-AUC": 0.6624105952710508,
+   "PR-AUC 95% CI": "0.634\u20130.694",
+   "ROC-AUC": 0.8373108905174494,
+   "F1": 0.5176678445229682,
+   "Precision": 0.7252475247524752,
+   "Recall": 0.4024725274725275,
+   "Recall @1% FPR": 0.34065934065934067,
+   "Precision @1% FPR": 0.8641114982578397
+  },
+  "XGBoost": {
+   "PR-AUC": 0.6809222035121314,
+   "PR-AUC 95% CI": "0.651\u20130.711",
+   "ROC-AUC": 0.8563102848387876,
+   "F1": 0.5556499575191164,
+   "Precision": 0.7282850779510023,
+   "Recall": 0.4491758241758242,
+   "Recall @1% FPR": 0.3708791208791209,
+   "Precision @1% FPR": 0.8307692307692308
+  }
+ },
+ "drift": [
+  {
+   "month": "2022-04",
+   "n": 290,
+   "phishing": 58,
+   "static_pr_auc": 0.7570650891497772,
+   "retrained_pr_auc": 0.7570650891497772,
+   "prevalence": 0.2
+  },
+  {
+   "month": "2022-05",
+   "n": 295,
+   "phishing": 59,
+   "static_pr_auc": 0.9328646391125834,
+   "retrained_pr_auc": 0.9345776029833361,
+   "prevalence": 0.2
+  },
+  {
+   "month": "2022-06",
+   "n": 295,
+   "phishing": 59,
+   "static_pr_auc": 0.710520263922116,
+   "retrained_pr_auc": 0.7919926463635869,
+   "prevalence": 0.2
+  },
+  {
+   "month": "2022-07",
+   "n": 295,
+   "phishing": 59,
+   "static_pr_auc": 0.809071215988751,
+   "retrained_pr_auc": 0.8822789763822454,
+   "prevalence": 0.2
+  },
+  {
+   "month": "2022-08",
+   "n": 290,
+   "phishing": 58,
+   "static_pr_auc": 0.7468810641659418,
+   "retrained_pr_auc": 0.8325054195982943,
+   "prevalence": 0.2
+  },
+  {
+   "month": "2022-09",
+   "n": 200,
+   "phishing": 40,
+   "static_pr_auc": 0.8043391301305953,
+   "retrained_pr_auc": 0.8573085989094833,
+   "prevalence": 0.2
+  },
+  {
+   "month": "2022-10",
+   "n": 295,
+   "phishing": 59,
+   "static_pr_auc": 0.7918892437970443,
+   "retrained_pr_auc": 0.8856347427591524,
+   "prevalence": 0.2
+  },
+  {
+   "month": "2022-11",
+   "n": 285,
+   "phishing": 57,
+   "static_pr_auc": 0.7610863449423322,
+   "retrained_pr_auc": 0.8924163545531247,
+   "prevalence": 0.2
+  },
+  {
+   "month": "2022-12",
+   "n": 295,
+   "phishing": 59,
+   "static_pr_auc": 0.8326475877798594,
+   "retrained_pr_auc": 0.9236361872858093,
+   "prevalence": 0.2
+  },
+  {
+   "month": "2023-01",
+   "n": 230,
+   "phishing": 46,
+   "static_pr_auc": 0.7802325356227596,
+   "retrained_pr_auc": 0.8614087890524701,
+   "prevalence": 0.2
+  },
+  {
+   "month": "2023-02",
+   "n": 280,
+   "phishing": 56,
+   "static_pr_auc": 0.8548027563511195,
+   "retrained_pr_auc": 0.963242522989535,
+   "prevalence": 0.2
+  },
+  {
+   "month": "2023-03",
+   "n": 290,
+   "phishing": 58,
+   "static_pr_auc": 0.8123782600315912,
+   "retrained_pr_auc": 0.8776291638774717,
+   "prevalence": 0.2
+  },
+  {
+   "month": "2023-08",
+   "n": 300,
+   "phishing": 60,
+   "static_pr_auc": 0.4167467568067682,
+   "retrained_pr_auc": 0.39703234828117945,
+   "prevalence": 0.2
+  }
+ ],
+ "importance": {
+  "uniq_senders": 0.21713749598024226,
+  "first_in_to_out_h": 0.16858256448663317,
+  "n_tx_in": 0.06435048241757887,
+  "uniq_receivers": 0.02942951452000888,
+  "mean_gap_h": 0.021455850937087472,
+  "eth_out_sum": 0.008725908119906211,
+  "max_per_hour": 0.007491474191415071,
+  "uniq_tokens": 0.006508251751593574,
+  "eth_out_max": 0.006321176865617351,
+  "frac_failed": 0.004633907729703168,
+  "eth_in_max": 0.004055957762432371,
+  "median_gap_h": 0.003971964700459551
+ }
+}

@@ -1,0 +1,42 @@
+# --- secrets: never commit ------------------------------------------------
+.env
+.env.*
+!.env.example
+*.key
+secrets.json
+
+# --- data ------------------------------------------------------------------
+# The dataset and the API cache are rebuilt by notebook 01. The cache alone is
+# 67,777 files. Note the trailing /* : git cannot re-include a file inside an
+# ignored DIRECTORY, so the contents are ignored and the keepers negated below.
+txsentra/data/*
+txsentra/data_demo/
+txsentra/data_backup*/
+
+# kept: small, and they document the dataset
+!txsentra/data/DATA_CARD.md
+!txsentra/data/labels_sources.json
+!txsentra/data/baseline_results.json
+!txsentra/data/figs/
+
+# --- python ----------------------------------------------------------------
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+.pytest_cache/
+
+# --- editors and OS --------------------------------------------------------
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# --- exports ---------------------------------------------------------------
+# notebook PDF exports are large; the ones in docs/ are kept on purpose
+*.pdf
+!docs/*.pdf

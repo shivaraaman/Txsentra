@@ -1,0 +1,25 @@
+{
+ "retrieved_utc": "2026-11-28T11:58:30.411501+00:00",
+ "sources": [
+  [
+   "forta_etherscan_phish_hack",
+   6205,
+   "ok"
+  ],
+  [
+   "mew_darklist",
+   652,
+   "ok"
+  ],
+  [
+   "scamsniffer",
+   2530,
+   "ok"
+  ],
+  [
+   "eltontay_fraud_flag",
+   6278,
+   "ok"
+  ]
+ ]
+}
