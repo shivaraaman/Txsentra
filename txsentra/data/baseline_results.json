@@ -5,185 +5,212 @@
   "test_months": "2022-04 to 2023-08",
   "sizes": {
    "train": {
-    "n": 7282,
+    "n": 6366,
     "phishing": 1274
    },
    "val": {
-    "n": 2651,
+    "n": 2498,
     "phishing": 498
    },
    "test": {
-    "n": 3601,
+    "n": 3445,
     "phishing": 689
    }
   },
-  "purged_for_lookahead": 565
+  "purged_for_lookahead": 546
  },
  "shortcut": {
-  "ROC-AUC (birth time only)": 0.5470720753657163,
-  "PR-AUC (birth time only)": 0.22801496317179948,
-  "PR-AUC of random guessing": 0.1822695035460993
+  "ROC-AUC (birth time only)": 0.5468382377046079,
+  "PR-AUC (birth time only)": 0.23431478234030007,
+  "PR-AUC of random guessing": 0.19989629245527613
  },
  "baselines": {
   "Logistic Regression": {
-   "PR-AUC": 0.2776370694719645,
-   "PR-AUC 95% CI": "0.247-0.314",
-   "ROC-AUC": 0.39814331169556133,
-   "F1": 0.29366602687140114,
-   "Precision": 0.43342776203966005,
-   "Recall": 0.2220609579100145,
-   "Recall @1% FPR": 0.11030478955007257,
-   "Precision @1% FPR": 0.6495726495726496
+   "PR-AUC": 0.2880069713452913,
+   "PR-AUC 95% CI": "0.255-0.323",
+   "ROC-AUC": 0.3994630530353618,
+   "F1": 0.2876847290640394,
+   "Precision": 0.44785276073619634,
+   "Recall": 0.21190130624092887,
+   "Recall @1% FPR": 0.11465892597968069,
+   "Precision @1% FPR": 0.6370967741935484
   },
   "Random Forest": {
-   "PR-AUC": 0.6611038261672937,
-   "PR-AUC 95% CI": "0.621-0.691",
-   "ROC-AUC": 0.8708591843570074,
-   "F1": 0.543970988213962,
-   "Precision": 0.7246376811594203,
-   "Recall": 0.43541364296081275,
-   "Recall @1% FPR": 0.2830188679245283,
-   "Precision @1% FPR": 0.7991803278688525
+   "PR-AUC": 0.6569390986081917,
+   "PR-AUC 95% CI": "0.620-0.695",
+   "ROC-AUC": 0.8695836607186116,
+   "F1": 0.5524475524475524,
+   "Precision": 0.6945054945054945,
+   "Recall": 0.45863570391872277,
+   "Recall @1% FPR": 0.25689404934687954,
+   "Precision @1% FPR": 0.7972972972972973
   },
   "Gradient Boosting (HGB)": {
-   "PR-AUC": 0.6176450978337877,
-   "PR-AUC 95% CI": "0.580-0.651",
-   "ROC-AUC": 0.8179202419496325,
-   "F1": 0.4981684981684982,
-   "Precision": 0.674937965260546,
-   "Recall": 0.39477503628447025,
-   "Recall @1% FPR": 0.29898403483309144,
-   "Precision @1% FPR": 0.7984496124031008
+   "PR-AUC": 0.6269122875310255,
+   "PR-AUC 95% CI": "0.594-0.662",
+   "ROC-AUC": 0.823834683951205,
+   "F1": 0.4954627949183303,
+   "Precision": 0.6610169491525424,
+   "Recall": 0.39622641509433965,
+   "Recall @1% FPR": 0.3134978229317852,
+   "Precision @1% FPR": 0.7769784172661871
   },
   "XGBoost": {
-   "PR-AUC": 0.6471114181892035,
-   "PR-AUC 95% CI": "0.608-0.679",
-   "ROC-AUC": 0.8482397047799805,
-   "F1": 0.5541972290138549,
-   "Precision": 0.6319702602230484,
-   "Recall": 0.4934687953555878,
-   "Recall @1% FPR": 0.32365747460087085,
-   "Precision @1% FPR": 0.8109090909090909
+   "PR-AUC": 0.6555552581429916,
+   "PR-AUC 95% CI": "0.623-0.689",
+   "ROC-AUC": 0.8451990748250024,
+   "F1": 0.5515548281505729,
+   "Precision": 0.6322701688555347,
+   "Recall": 0.48911465892597966,
+   "Recall @1% FPR": 0.31059506531204645,
+   "Precision @1% FPR": 0.8262548262548263
   }
  },
  "drift": [
   {
    "month": "2022-04",
-   "n": 287,
+   "n": 275,
    "phishing": 55,
-   "static_pr_auc": 0.7181029388258315,
-   "retrained_pr_auc": 0.7181029388258315,
-   "prevalence": 0.1916376306620209
+   "static_pr_auc": 0.74343214975988,
+   "retrained_pr_auc": 0.74343214975988,
+   "prevalence": 0.2
   },
   {
    "month": "2022-05",
-   "n": 290,
+   "n": 270,
    "phishing": 54,
-   "static_pr_auc": 0.9197351930978701,
-   "retrained_pr_auc": 0.9351060467167149,
-   "prevalence": 0.18620689655172415
+   "static_pr_auc": 0.9132365353835196,
+   "retrained_pr_auc": 0.9409733603396118,
+   "prevalence": 0.2
   },
   {
    "month": "2022-06",
-   "n": 291,
+   "n": 275,
    "phishing": 55,
-   "static_pr_auc": 0.6509482286014114,
-   "retrained_pr_auc": 0.7722522578934738,
-   "prevalence": 0.18900343642611683
+   "static_pr_auc": 0.690854922392031,
+   "retrained_pr_auc": 0.7895426511037275,
+   "prevalence": 0.2
   },
   {
    "month": "2022-07",
-   "n": 289,
+   "n": 265,
    "phishing": 53,
-   "static_pr_auc": 0.7942299072911232,
-   "retrained_pr_auc": 0.8726691959454179,
-   "prevalence": 0.18339100346020762
+   "static_pr_auc": 0.7978109272024452,
+   "retrained_pr_auc": 0.880262072158969,
+   "prevalence": 0.2
   },
   {
    "month": "2022-08",
    "n": 290,
    "phishing": 58,
-   "static_pr_auc": 0.7383559228415904,
-   "retrained_pr_auc": 0.8477842239969798,
+   "static_pr_auc": 0.7440006684659048,
+   "retrained_pr_auc": 0.8346763073496568,
    "prevalence": 0.2
   },
   {
    "month": "2022-09",
-   "n": 198,
+   "n": 190,
    "phishing": 38,
-   "static_pr_auc": 0.7744591752345106,
-   "retrained_pr_auc": 0.8448989157263544,
-   "prevalence": 0.1919191919191919
+   "static_pr_auc": 0.8001628233749886,
+   "retrained_pr_auc": 0.8277658141428956,
+   "prevalence": 0.2
   },
   {
    "month": "2022-10",
-   "n": 292,
+   "n": 280,
    "phishing": 56,
-   "static_pr_auc": 0.7683973006446927,
-   "retrained_pr_auc": 0.876271249592603,
-   "prevalence": 0.1917808219178082
+   "static_pr_auc": 0.7660161353665416,
+   "retrained_pr_auc": 0.863607932235473,
+   "prevalence": 0.2
   },
   {
    "month": "2022-11",
-   "n": 283,
+   "n": 275,
    "phishing": 55,
-   "static_pr_auc": 0.7481072015918657,
-   "retrained_pr_auc": 0.894840102277427,
-   "prevalence": 0.19434628975265017
+   "static_pr_auc": 0.757940556599454,
+   "retrained_pr_auc": 0.8932823283406179,
+   "prevalence": 0.2
   },
   {
    "month": "2022-12",
-   "n": 293,
+   "n": 285,
    "phishing": 57,
-   "static_pr_auc": 0.8042829560840268,
-   "retrained_pr_auc": 0.9200968277030371,
-   "prevalence": 0.1945392491467577
+   "static_pr_auc": 0.8178795091366191,
+   "retrained_pr_auc": 0.9232885426111173,
+   "prevalence": 0.2
   },
   {
    "month": "2023-01",
-   "n": 221,
+   "n": 185,
    "phishing": 37,
-   "static_pr_auc": 0.6925208194309992,
-   "retrained_pr_auc": 0.7845844128156201,
-   "prevalence": 0.167420814479638
+   "static_pr_auc": 0.714825242867081,
+   "retrained_pr_auc": 0.8406901371353173,
+   "prevalence": 0.2
   },
   {
    "month": "2023-02",
-   "n": 277,
+   "n": 265,
    "phishing": 53,
-   "static_pr_auc": 0.8399865561580203,
-   "retrained_pr_auc": 0.9561431553404312,
-   "prevalence": 0.19133574007220217
+   "static_pr_auc": 0.825138428596502,
+   "retrained_pr_auc": 0.9623826038022016,
+   "prevalence": 0.2
   },
   {
    "month": "2023-03",
    "n": 290,
    "phishing": 58,
-   "static_pr_auc": 0.8316388364741016,
-   "retrained_pr_auc": 0.8673947104096265,
+   "static_pr_auc": 0.8134853851972996,
+   "retrained_pr_auc": 0.8718505803141428,
    "prevalence": 0.2
   },
   {
    "month": "2023-08",
    "n": 300,
    "phishing": 60,
-   "static_pr_auc": 0.4134347718850018,
-   "retrained_pr_auc": 0.4195682046599157,
+   "static_pr_auc": 0.4150513838208142,
+   "retrained_pr_auc": 0.41715063605697034,
    "prevalence": 0.2
   }
  ],
  "importance": {
-  "uniq_senders": 0.2699691293792007,
-  "n_tx_in": 0.1392755869684645,
-  "first_in_to_out_h": 0.042188644230579594,
-  "uniq_receivers": 0.038029476388937646,
-  "mean_gap_h": 0.022700098260764523,
-  "uniq_tokens": 0.011240006457012074,
-  "median_gap_h": 0.010673561102757167,
-  "eth_in_max": 0.010057282495454522,
-  "out_in_ratio": 0.0049875195718069535,
-  "frac_failed": 0.004778279640419924,
-  "n_contracts_created": 0.004035284644836501,
-  "max_per_hour": 0.003912017148600022
+  "uniq_senders": 0.24000985335252323,
+  "n_tx_in": 0.09806998754365709,
+  "first_in_to_out_h": 0.069246209618485,
+  "uniq_receivers": 0.030899457693472777,
+  "eth_in_max": 0.015597657494089057,
+  "mean_gap_h": 0.014049205127936537,
+  "uniq_tokens": 0.013924952040316985,
+  "frac_failed": 0.0057425663298966145,
+  "max_per_hour": 0.004512424750722643,
+  "span_h": 0.0041520288190072694,
+  "eth_in_sum": 0.0026215617587019846,
+  "n_contracts_created": 0.0024902166926490943
+ },
+ "by_source": {
+  "forta_etherscan_phish_hack": {
+   "phishers in test": 148,
+   "ROC-AUC vs normals": 0.865,
+   "median score": 0.819
+  },
+  "eltontay_fraud_flag": {
+   "phishers in test": 148,
+   "ROC-AUC vs normals": 0.865,
+   "median score": 0.819
+  },
+  "scamsniffer": {
+   "phishers in test": 545,
+   "ROC-AUC vs normals": 0.839,
+   "median score": 0.425
+  },
+  "mew_darklist": {
+   "phishers in test": 0,
+   "ROC-AUC vs normals": NaN,
+   "median score": NaN
+  },
+  "(normal accounts)": {
+   "phishers in test": 0,
+   "ROC-AUC vs normals": NaN,
+   "median score": 0.037
+  }
  }
 }

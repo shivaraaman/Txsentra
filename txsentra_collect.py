@@ -483,9 +483,23 @@ def pull_windows(es: Etherscan, clock: BlockClock, accounts: pd.DataFrame, data_
 
 
 def finalize(accounts: pd.DataFrame, events: pd.DataFrame, info: pd.DataFrame, data_dir: str,
-             min_events: int = 3, normals_per_phish: int = 4, seed: int = 7) -> pd.DataFrame:
+             min_events: int = 3, normals_per_phish: int = 4, seed: int = 7,
+             require_sent: bool = True) -> pd.DataFrame:
     acc = accounts.merge(info, on="address", how="inner")
     acc = acc[(acc.n_events >= min_events) & (~acc.truncated)]
+    if require_sent:
+        # Scope rule: the account must have SENT at least one transaction in its window.
+        # Normal accounts are sampled as nonce-0 senders, so all of them pass; about 11% of
+        # phishing accounts are receive-only. Keeping those would let a model learn
+        # "never sent = phisher", a sampling artefact. Applied BEFORE balancing, so every
+        # month still ends up at exactly `normals_per_phish` normals per phishing account.
+        frm = events["from"].fillna("").astype(str)
+        sent = events[(events.kind == "tx") & (frm == events.account)].groupby("account").size()
+        n_sent = acc.address.map(sent).fillna(0)
+        dropped = acc[n_sent < 1]
+        print(f"Scope rule (sent at least 1 tx): dropped {len(dropped):,} accounts "
+              f"({int(dropped.label.sum()):,} phishing, {int((dropped.label == 0).sum()):,} normal)")
+        acc = acc[n_sent >= 1]
     # balance: at most `normals_per_phish` normals per phishing account in every month
     keep = []
     for m, g in acc.groupby("first_month"):
@@ -498,16 +512,17 @@ def finalize(accounts: pd.DataFrame, events: pd.DataFrame, info: pd.DataFrame, d
     events = events[events.account.isin(acc.address)].reset_index(drop=True)
     save_table(acc, os.path.join(data_dir, "accounts"))
     save_table(events, os.path.join(data_dir, "events"))
-    write_data_card(acc, events, data_dir, min_events, normals_per_phish)
+    write_data_card(acc, events, data_dir, min_events, normals_per_phish, require_sent)
     return acc
 
 
-def write_data_card(acc: pd.DataFrame, events: pd.DataFrame, data_dir: str, min_events: int, ratio: int):
+def write_data_card(acc: pd.DataFrame, events: pd.DataFrame, data_dir: str, min_events: int, ratio: int,
+                    require_sent: bool = False):
     src = json.load(open(os.path.join(data_dir, "labels_sources.json"))) if os.path.exists(
         os.path.join(data_dir, "labels_sources.json")) else {"sources": [], "retrieved_utc": "?"}
     per_month = acc.groupby(["first_month", "label"]).size().unstack(fill_value=0).rename(columns={0: "normal", 1: "phishing"})
     lines = [
-        "# Txsentra dataset v1: data card", "",
+        "# Txsentra dataset v2: data card", "",
         f"Built: {dt.datetime.now(dt.timezone.utc):%Y-%m-%d %H:%M} UTC. Labels retrieved: {src.get('retrieved_utc', '?')[:10]}.", "",
         "## What one row is",
         "One Ethereum externally owned account (EOA). Its features may use only its first 30 days of activity "
@@ -521,6 +536,9 @@ def write_data_card(acc: pd.DataFrame, events: pd.DataFrame, data_dir: str, min_
         "- Normal: senders of nonce-0 transactions in randomly sampled blocks (brand-new accounts), "
         "not on any list, dated with the same method, and accepted only for months where phishing accounts exist.",
         f"- Both classes: at least {min_events} transfers in the first 30 days; accounts with 10,000+ rows in a list were dropped.",
+        *(["- Both classes: sent at least one transaction in the first 30 days (scope rule, applied before "
+            "balancing). Normal accounts all pass by construction; receive-only phishing accounts are removed so "
+            "that 'never sent' cannot act as a label shortcut."] if require_sent else []),
         f"- Balance: at most {ratio} normal accounts per phishing account in each birth month.", "",
         "## Label sources",
         *[f"- {name}: {n:,} addresses ({status})" for name, n, status in src.get("sources", [])], "",

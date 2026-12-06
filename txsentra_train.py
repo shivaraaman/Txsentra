@@ -17,6 +17,10 @@ Changes in this version
 4. connectivity_check()   - how much the sampled accounts share counterparties;
                             decides whether a graph model can help.
 5. models(seed) and evaluate_seeds() - 5-seed runs with mean and spread.
+6. add_label_source()     - records which public list(s) flagged each phishing
+                            account (column "sources", never used as a feature).
+7. results_by_source()    - test results per label list, because the lists
+                            change over time (ScamSniffer dominates 2022+).
 """
 from __future__ import annotations
 
@@ -102,7 +106,8 @@ def build_features(accounts: pd.DataFrame, events: pd.DataFrame) -> pd.DataFrame
     return out
 
 
-FEATURE_EXCLUDE = {"address", "label", "first_ts", "first_month", "available_at"}
+# "sources" is bookkeeping (which list flagged the account), never a feature: using it would leak the label.
+FEATURE_EXCLUDE = {"address", "label", "first_ts", "first_month", "available_at", "sources"}
 
 
 def feature_cols(df: pd.DataFrame) -> list[str]:
@@ -130,6 +135,50 @@ def drop_never_sent(df: pd.DataFrame, verbose: bool = True) -> pd.DataFrame:
               f"({int(df.label.sum() - out.label.sum()):,} phishing, "
               f"{int((1 - df.label).sum() - (1 - out.label).sum()):,} normal)")
     return out
+
+
+# ------------------------------------------------------------- label source (new)
+LABEL_LISTS = ("forta_etherscan_phish_hack", "eltontay_fraud_flag", "scamsniffer", "mew_darklist")
+
+
+def add_label_source(df: pd.DataFrame, labels_csv: str) -> pd.DataFrame:
+    """Add a "sources" column: which public list(s) flagged each phishing account.
+
+    Normal accounts get "none". An account can be on several lists, joined with "|".
+    This is for analysis only and is excluded from the features.
+    """
+    lab = pd.read_csv(labels_csv, usecols=["address", "sources"])
+    lookup = dict(zip(lab.address.str.lower(), lab.sources))
+    out = df.copy()
+    out["sources"] = out.address.str.lower().map(lookup).fillna("none")
+    out.loc[out.label == 0, "sources"] = "none"
+    missing = int(((out.label == 1) & (out.sources == "none")).sum())
+    if missing:
+        print(f"warning: {missing} phishing accounts have no source in {labels_csv}")
+    return out
+
+
+def results_by_source(test: pd.DataFrame, p, lists=LABEL_LISTS, min_n: int = 10) -> pd.DataFrame:
+    """For each label list: its test phishers against ALL test normals.
+
+    ROC-AUC is used because it does not depend on how many phishers a list has,
+    so lists of different sizes can be compared. PR-AUC would not be comparable.
+    """
+    p = np.asarray(p)
+    is_normal = (test.label == 0).to_numpy()
+    rows = []
+    for s in lists:
+        mask = ((test.label == 1) & test.sources.str.contains(s, regex=False)).to_numpy()
+        n = int(mask.sum())
+        row = {"list": s, "phishers in test": n}
+        if n >= min_n:
+            y = np.r_[np.ones(n), np.zeros(is_normal.sum())]
+            row["ROC-AUC vs normals"] = roc_auc_score(y, np.r_[p[mask], p[is_normal]])
+            row["median score"] = float(np.median(p[mask]))
+        rows.append(row)
+    rows.append({"list": "(normal accounts)", "phishers in test": 0,
+                 "median score": float(np.median(p[is_normal]))})
+    return pd.DataFrame(rows).set_index("list").round(3)
 
 
 # --------------------------------------------------------------------------- splits
